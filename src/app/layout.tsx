@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { getQuestionsFromSpreadsheet } from '@/lib/getQuestions';
+import { fetchEmployees } from '@/lib/getEmployees';
 
 const geistSans = Geist({
     variable: '--font-geist-sans',
@@ -23,9 +24,10 @@ export default async function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const questions = await getQuestionsFromSpreadsheet();
+    // const questions = await getQuestionsFromSpreadsheet();
+    // const users = await fetchEmployees();
 
-    console.log(questions);
+    // console.log(users);
     return (
         <html lang="en">
             <body
